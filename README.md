@@ -1,199 +1,133 @@
-<div align="center">
+<p>
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/profile/hero-mobile.svg">
+  <img src="assets/profile/hero.svg" width="100%" alt="Stephan. Engineering useful software. Exploring intelligent systems. Computing (Information Systems) undergraduate, full-stack development and applied AI. Open to software engineering and IT internships.">
+</picture>
+</p>
 
-<img src="banner.svg" alt="Stephan — Full-Stack Developer, AI/ML Enthusiast" width="100%" />
+I'm a Computing (Information Systems) undergraduate in Sri Lanka. I build complete applications: the interface, the API behind it, the database, and the model when the problem needs one. My interests are full-stack engineering, backend architecture and applied AI, and I'm looking for a software engineering or IT internship.
 
-<br><br>
-
-![Status](https://img.shields.io/badge/Open%20to-Software%20%2F%20IT%20Internships-6C5CE7?style=flat-square&labelColor=0d0d16)
-
-### Full-Stack Developer &nbsp;&#183;&nbsp; AI/ML Enthusiast
-
-3rd-year BIT undergraduate who ships complete systems, not exercises — multi-agent AI platforms on FastAPI + Gemini, a full-stack pet-care platform with real payments and an AI-assisted chatbot (VinuCare), full-stack ML products with real auth and analytics, and a Ballerina integration service built for a WSO2 internship application.
-
-[Portfolio](https://zyphronix-space.github.io/) &nbsp;·&nbsp; [LinkedIn](https://linkedin.com/in/stephan-wasalathathrige) &nbsp;·&nbsp; [Email](mailto:stephanwasalathanthrige@gmail.com) &nbsp;·&nbsp; [GitHub](https://github.com/Zyphronix-space)
-
-</div>
+**[Portfolio](https://zyphronix-space.github.io/)** &nbsp;&nbsp; **[LinkedIn](https://www.linkedin.com/in/stephan-wasalathathrige/)** &nbsp;&nbsp; **[Email](mailto:stephanwasalathanthrige@gmail.com)** &nbsp;&nbsp; **[Repositories](https://github.com/Zyphronix-space?tab=repositories)**
 
 <br>
 
-> **Building** — full-stack AI platforms (ResearchOS: multi-agent research workspace; DocMind: multi-user RAG document intelligence) and end-to-end ML products (real-estate analytics, recruiter/candidate matching)
->
-> **Learning** — Spring Boot &amp; J2EE, to round out the Java side
->
-> **Interested in** — applying ML and LLM agents inside full-stack products, and service integration in the style Ballerina/WSO2 are built for
->
-> **Open to** — Software / IT internships
+## Experience
+
+**IT Intern, Rank Container Terminals.** Hands-on IT work at a container terminal, where I learned a lot about networking.
 
 <br>
 
-## Featured Projects
+## Selected work
 
-### Tier 1 — Flagship
+<a href="https://researchos-stephan.vercel.app"><img src="assets/projects/researchos.webp" width="100%" alt="ResearchOS report view: a question about power posing, with a source panel showing that two sources disagree"></a>
 
-<table>
-<tr><td width="100%">
+### ResearchOS
 
-**ResearchOS** — multi-agent AI research workspace
+Ask a research question and get back a cited report. A Planner splits the question, several Researchers search and read the web at the same time, a Reviewer looks for gaps and contradictions, and a Writer produces the report. Every step is visible while it runs.
 
-Ask a research question and watch it turn into a cited report, live: a Planner breaks it into sub-questions, concurrent Researchers investigate them with real tools (web search, page fetch, calculator), a Reviewer checks the pooled findings for gaps and contradictions, and a Writer produces the final report — wrapped in a full workspace (projects, saved sources, research history, an agent-status page), not a single-shot Q&A demo.
+**A decision I'd defend:** the review loop has a hard limit. A reviewer can always ask for more evidence, so the chosen depth caps the extra rounds, and the Writer is told to state what is still uncertain. Reports are private too: asking for someone else's returns 404, not 403, so the API never confirms that it exists.
 
-**Stack:** Python · FastAPI · Gemini structured output · SQLite · React (Vite) · React Router
+Python, FastAPI, Gemini API, SQLite, React
 
-**Highlights**
-- Real concurrent researchers with real fan-in — live progress merged into one ordered event stream via an `asyncio.Queue`, plus a bounded Reviewer reflection loop
-- Structured sources (title + URL exactly as seen in a tool result, never a bare link) with relevance derived from the researcher's own confidence — no source metadata is ever invented
-- A real per-user data model (projects, sessions, sources) behind email/password + Google auth, with every lookup ownership-checked (cross-user access 404s, not 403s)
+**[Source code](https://github.com/Zyphronix-space/ai-research-agent)** &nbsp;&nbsp; **[Live demo](https://researchos-stephan.vercel.app)**
 
-[Repository](https://github.com/Zyphronix-space/ai-research-agent) &nbsp;·&nbsp; [Live Demo](https://researchos-stephan.vercel.app)
+*Screenshot: my current local build. The live demo runs an earlier release and looks different.*
 
-</td></tr>
-<tr><td width="100%">
+<br>
 
-**VinuCare** — full-stack pet-care platform
+<a href="https://vinucare-complete.vercel.app"><img src="assets/projects/vinucare.webp" width="100%" alt="VinuCare pet shop page with the four-step appointment booking form in front"></a>
 
-A pet clinic and shop platform with the operational details a real business actually needs: appointment booking that can't double-book a slot, a real Sri Lankan payment gateway, and an AI assistant that can look up a signed-in customer's own appointments and orders instead of guessing.
+### VinuCare
 
-**Stack:** React (Vite) · Node.js/Express · MySQL · Socket.io · Claude API · PayHere
+A pet clinic and shop in one system: appointment booking, online orders, PayHere payments, and separate workspaces for customers, doctors, nurses and admins. I led the team that built it as a university group project.
 
-**Highlights**
-- Real PayHere payment gateway — server-side hash generation, webhook signature verification, and an OAuth status-polling fallback for local development, not a mocked checkout
-- An AI assistant (Claude, with tool-calling) layered over a fast keyword FAQ matcher, grounded in a real knowledge base and able to pull a user's own live appointments/orders from the database on request
-- Concurrency-safe appointment booking — database-transaction slot locking plus Sri Lanka public-holiday awareness, so two customers can't book the same slot
+**A decision I'd defend:** two people can't book the same doctor at the same time. The booking runs in a transaction with a row lock, and a unique index on doctor, date and time is the final guard if the lock is ever bypassed. The assistant works on the same principle: Claude can look up appointments and orders, but only for the signed-in user.
 
-[Repository](https://github.com/Zyphronix-space/VinuCare) &nbsp;·&nbsp; [Live Demo](https://vinucare-complete.vercel.app)
+React, Node.js, Express, MySQL, Socket.io, Claude API, PayHere (sandbox)
 
-</td></tr>
-<tr><td width="100%">
+**[Source code](https://github.com/Zyphronix-space/VinuCare)** &nbsp;&nbsp; **[Live demo](https://vinucare-complete.vercel.app)**
 
-**RecruitAI** — explainable AI recruiting platform
+<br>
 
-A recruiter/candidate workspace built around one explainable NLP matching pipeline — sentence-embedding semantic similarity plus a curated skill taxonomy — instead of a keyword-count score. Job postings, applicant ranking, a shortlist pipeline, and analytics all trace back to that same pipeline.
+<a href="https://resume-match-stephan.vercel.app"><img src="assets/projects/resumematch.webp" width="100%" alt="ResumeMatch breakdown for a sample applicant: match score 64 out of 100, five of seven skills found, Docker and Kubernetes missing"></a>
 
-**Stack:** Python · sentence-transformers · FastAPI · React
+### ResumeMatch
 
-**Highlights**
-- Semantic matching (`all-MiniLM-L6-v2` embeddings) instead of keyword overlap — a resume that says "led a team migrating services to microservices" matches a job asking for "distributed systems experience" even without a shared keyword
-- Skill-gap breakdown with matched/missing skills, importance levels, and evidence snippets pulled from the actual resume text — every score is explainable, never a black box
-- A real two-sided product: recruiters and candidates get different data, navigation, and permissions, enforced server-side, not just hidden in the UI
+Compares a resume with a job and shows the reasons next to the score. Recruiters post jobs and review ranked applicants; candidates see how they match before they apply.
 
-[Repository](https://github.com/Zyphronix-space/resume-job-matcher) &nbsp;·&nbsp; [Live Demo](https://resume-match-stephan.vercel.app)
+**A decision I'd defend:** the score and the explanation come from different places on purpose. Sentence embeddings measure overall similarity, while a fixed skills list and plain text rules decide what is matched or missing. Each matched skill comes with the resume text it was found in.
 
-</td></tr>
-<tr><td width="100%">
+Python, FastAPI, all-MiniLM-L6-v2 embeddings, SQLAlchemy, React
 
-**HomeValue** — AI real-estate intelligence platform
+**[Source code](https://github.com/Zyphronix-space/resume-job-matcher)** &nbsp;&nbsp; **[Live demo](https://resume-match-stephan.vercel.app)**
 
-Predicts California housing prices and explains every prediction with a tree-path contribution breakdown, backed by comparable-property search, a what-if simulator, and an investment calculator — not just a form-and-answer demo.
+*Screenshot: sample data in a local run.*
 
-**Stack:** Python · scikit-learn · FastAPI · SQLAlchemy · React (Vite)
+<br>
 
-**Highlights**
-- Hand-rolled Saabas-method tree-path explainability (mathematically exact) after `shap`'s heavy dependencies broke the Azure build
-- k-NN comparable-property search over the full 20,640-row reference dataset
-- JWT auth with per-user prediction history, not local-only demo state
+<p>
+<a href="https://docmind-kohl-pi.vercel.app"><img src="assets/projects/docmind.webp" width="49%" alt="DocMind chat: answers about an employee handbook, each with a page citation"></a>
+<a href="https://cityscope-stephan.vercel.app"><img src="assets/projects/cityscope.webp" width="49%" alt="CityScope showing current weather in Colombo"></a>
+</p>
 
-[Repository](https://github.com/Zyphronix-space/house-price-predictor) &nbsp;·&nbsp; [Live Demo](https://house-price-predictor-three-nu.vercel.app)
+**DocMind** answers questions from your own documents and cites the page. If nothing relevant is close enough in the vector search, it says so instead of guessing. FastAPI, Gemini embeddings, TiDB vector search, React.
+[Source code](https://github.com/Zyphronix-space/doc-chat-rag) &nbsp; [Live demo](https://docmind-kohl-pi.vercel.app)
 
-</td></tr>
-</table>
+**CityScope** puts weather, air quality, local time and currency for a city on one page. The Ballerina API calls three services concurrently, and still answers if air quality or currency is down. Ballerina, JavaScript, Leaflet.
+[Source code](https://github.com/Zyphronix-space/city-snapshot-service) &nbsp; [Live demo](https://cityscope-stephan.vercel.app)
 
-### Tier 2 — Strong Projects
+**SpamShield** classifies SMS messages with TF-IDF and Naive Bayes. On the held-out test set it flagged no genuine messages but missed about 22% of spam, and the app reports both numbers. FastAPI, scikit-learn, PostgreSQL, a Ballerina gateway, React.
+[Source code](https://github.com/Zyphronix-space/sms-spam-classifier) &nbsp; [Live demo](https://spamshield-green.vercel.app)
 
-| Project | What it does | Stack |
-|---|---|---|
-| **[CityScope](https://github.com/Zyphronix-space/city-snapshot-service)** ([demo](https://cityscope-stephan.vercel.app)) | City weather & info app — live current/hourly/7-day forecast, air quality, an interactive map, city comparison, and currency conversion, all from one Ballerina API that fetches weather, air quality, and currency concurrently. Originally built as a WSO2 internship contribution project. | Ballerina · Leaflet · Vanilla JS |
-| **[Furniture Management System](https://github.com/Zyphronix-space/furniture-management-system)** | Role-based desktop inventory & order system for a furniture business — five role dashboards, full CRUD, invoicing, MySQL-backed persistence via raw JDBC | Java · Swing · MySQL |
-| **[SpamShield](https://github.com/Zyphronix-space/sms-spam-classifier)** ([demo](https://spamshield-green.vercel.app)) | Full-stack AI message-security platform — auth, persisted history, a feedback loop, CSV batch scanning, and model-performance analytics around a TF-IDF + Naive Bayes classifier, behind a Ballerina API gateway | Python · scikit-learn · Ballerina · FastAPI · React |
-| **[DocMind](https://github.com/Zyphronix-space/doc-chat-rag)** ([demo](https://docmind-kohl-pi.vercel.app)) | Multi-user RAG document workspace — upload, organize into collections, and chat with page-accurate citations and an honest refusal when nothing supports the question | Python · FastAPI · Chroma · Gemini · React |
+**Furniture Management System** is a Java Swing desktop app for stock, orders and invoices, with a separate dashboard for each of five roles. Java, JDBC, MySQL.
+[Source code](https://github.com/Zyphronix-space/furniture-management-system)
 
-### Tier 3 — Foundations
+<br>
+
+## How I build
+
+<p>
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/profile/architecture-mobile.svg">
+  <img src="assets/profile/architecture.svg" width="100%" alt="ResearchOS pipeline. The Planner splits a question into one to seven sub-questions. Researchers run in parallel and call web search, page fetch, calculator and date tools. Findings merge into an evidence pool. The Reviewer can send gaps back for up to two extra rounds at standard depth. The Writer produces the cited report.">
+</picture>
+</p>
+
+Each point links to the code behind it.
+
+- **Frontend.** ResumeMatch gives recruiters and candidates separate routes and navigation, and the API enforces the same split. [`App.jsx`](https://github.com/Zyphronix-space/resume-job-matcher/blob/master/frontend/src/App.jsx)
+- **Backend.** ResearchOS merges events from concurrent researchers into one ordered stream through an `asyncio.Queue`. One failed researcher doesn't end the run. [`orchestrator.py`](https://github.com/Zyphronix-space/ai-research-agent/blob/master/backend/research/orchestrator.py)
+- **Databases.** VinuCare's schema grows through small SQL migrations, including the one that added slot locking. [`migrations/`](https://github.com/Zyphronix-space/VinuCare/tree/master/backend/migrations)
+- **Applied AI.** DocMind filters every vector search by user, then drops results beyond a set distance. [`rag.py`](https://github.com/Zyphronix-space/doc-chat-rag/blob/master/backend/rag.py)
+- **Integrations.** VinuCare takes the payment amount from its own database, never from the browser, and checks PayHere's signature before marking an order paid. [`payments.js`](https://github.com/Zyphronix-space/VinuCare/blob/master/backend/routes/payments.js)
+- **Security.** SpamShield keeps its session in an HttpOnly cookie, hashes passwords with bcrypt and limits login attempts. [`auth_routes.py`](https://github.com/Zyphronix-space/sms-spam-classifier/blob/master/backend/routers/auth_routes.py)
+- **Testing.** The backends of [ResearchOS](https://github.com/Zyphronix-space/ai-research-agent/tree/master/backend/tests), [DocMind](https://github.com/Zyphronix-space/doc-chat-rag/tree/master/backend/tests), [ResumeMatch](https://github.com/Zyphronix-space/resume-job-matcher/tree/master/backend/tests) and [SpamShield](https://github.com/Zyphronix-space/sms-spam-classifier/tree/master/backend/tests) have pytest suites. CityScope's API has [Ballerina tests](https://github.com/Zyphronix-space/city-snapshot-service/tree/master/backend/tests).
+
+<br>
+
+## Technology
+
+<p>
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/profile/stack-mobile.svg">
+  <img src="assets/profile/stack.svg" width="100%" alt="Languages: Python, JavaScript, Java, PHP, Ballerina. Frontend: React, HTML, CSS. Backend: FastAPI, Node.js, Express, Laravel. AI and ML: Gemini API, Claude API, scikit-learn, sentence-transformers. Databases: MySQL, TiDB, PostgreSQL, SQLite. Tools: Git, GitHub, VS Code, IntelliJ IDEA.">
+</picture>
+</p>
+
+**Used in the projects here:** everything above. Laravel and PHP come from my [event ticketing platform](https://github.com/Zyphronix-space/Event-booking-management-system).
 
 <details>
-<summary>Earlier coursework and desktop projects (click to expand)</summary>
+<summary>Earlier coursework</summary>
 <br>
 
-| Project | What it is |
-|---|---|
-| **[library-management-system](https://github.com/Zyphronix-space/library-management-system)** | Desktop library system with borrow/return tracking — Python, Tkinter, MySQL |
-| **[Film-vault-](https://github.com/Zyphronix-space/Film-vault-)** | Static movie/TV showcase site with genre browsing and a watchlist — HTML/CSS/JS |
-| **[DSA](https://github.com/Zyphronix-space/DSA)** | Data structures &amp; algorithms exercises — Java |
-| **[java-stack-array](https://github.com/Zyphronix-space/java-stack-array)** | Stack implementation on a raw array — Java |
+- [Library Management System](https://github.com/Zyphronix-space/library-management-system): borrowing and returns on the desktop, in Python, Tkinter and MySQL
+- [FilmVault](https://github.com/Zyphronix-space/Film-vault-): a film and TV showcase with a watchlist, in HTML, CSS and JavaScript
+- [Data structures and algorithms](https://github.com/Zyphronix-space/DSA) and an [array-based stack](https://github.com/Zyphronix-space/java-stack-array): Java exercises
 
 </details>
 
 <br>
 
-## Developer Journey
+## Contact
 
-**Foundation** — OOP, data structures, SQL fundamentals
-&nbsp;&nbsp;→&nbsp;&nbsp;
-**Full-Stack Development** — React/Node/MySQL apps with real auth and real-time features (VinuCare)
-&nbsp;&nbsp;→&nbsp;&nbsp;
-**Applied Systems** — role-based desktop management systems (Java Swing, Tkinter)
-&nbsp;&nbsp;→&nbsp;&nbsp;
-**AI, Data &amp; Integration** — full-stack ML platforms, multi-agent and RAG systems, Ballerina-based service integration
-&nbsp;&nbsp;→&nbsp;&nbsp;
-**Next** — Spring Boot / J2EE, deeper backend architecture
-
-<br>
-
-## Tech Stack
-
-<table>
-<tr>
-<td valign="top" width="50%">
-
-**Languages**
-![Java](https://img.shields.io/badge/-Java-0d0d16?style=flat-square&logo=openjdk&logoColor=white)
-![Python](https://img.shields.io/badge/-Python-0d0d16?style=flat-square&logo=python&logoColor=white)
-![JavaScript](https://img.shields.io/badge/-JavaScript-0d0d16?style=flat-square&logo=javascript&logoColor=white)
-![Ballerina](https://img.shields.io/badge/-Ballerina-0d0d16?style=flat-square&logo=ballerina&logoColor=white)
-![PHP](https://img.shields.io/badge/-PHP-0d0d16?style=flat-square&logo=php&logoColor=white)
-
-**Frontend**
-![React](https://img.shields.io/badge/-React-0d0d16?style=flat-square&logo=react&logoColor=white)
-![HTML5](https://img.shields.io/badge/-HTML5-0d0d16?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/-CSS3-0d0d16?style=flat-square&logo=css3&logoColor=white)
-
-</td>
-<td valign="top" width="50%">
-
-**Backend**
-![Node.js](https://img.shields.io/badge/-Node.js-0d0d16?style=flat-square&logo=nodedotjs&logoColor=white)
-![FastAPI](https://img.shields.io/badge/-FastAPI-0d0d16?style=flat-square&logo=fastapi&logoColor=white)
-![Laravel](https://img.shields.io/badge/-Laravel-0d0d16?style=flat-square&logo=laravel&logoColor=white)
-
-**AI / ML**
-![scikit-learn](https://img.shields.io/badge/-scikit--learn-0d0d16?style=flat-square&logo=scikitlearn&logoColor=white)
-![Gemini](https://img.shields.io/badge/-Gemini%20API-0d0d16?style=flat-square&logo=googlegemini&logoColor=white)
-![Claude](https://img.shields.io/badge/-Claude-0d0d16?style=flat-square&logo=anthropic&logoColor=white)
-
-</td>
-</tr>
-<tr>
-<td valign="top" width="50%">
-
-**Data**
-![MySQL](https://img.shields.io/badge/-MySQL-0d0d16?style=flat-square&logo=mysql&logoColor=white)
-
-</td>
-<td valign="top" width="50%">
-
-**Tools**
-![Git](https://img.shields.io/badge/-Git-0d0d16?style=flat-square&logo=git&logoColor=white)
-![VS Code](https://img.shields.io/badge/-VS%20Code-0d0d16?style=flat-square&logo=visualstudiocode&logoColor=white)
-![IntelliJ IDEA](https://img.shields.io/badge/-IntelliJ%20IDEA-0d0d16?style=flat-square&logo=intellijidea&logoColor=white)
-![NetBeans](https://img.shields.io/badge/-NetBeans-0d0d16?style=flat-square&logo=apache-netbeans-ide&logoColor=white)
-
-</td>
-</tr>
-</table>
-
-<br>
-
-<div align="center">
-
-![Profile views](https://komarev.com/ghpvc/?username=Zyphronix-space&style=flat-square&color=0d0d16&label=Profile+views)
-
-</div>
-</content>
+I'm open to software engineering and IT internships. Email is the quickest way to reach me: [stephanwasalathanthrige@gmail.com](mailto:stephanwasalathanthrige@gmail.com). I'm also on [LinkedIn](https://www.linkedin.com/in/stephan-wasalathathrige/).
